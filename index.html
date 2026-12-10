@@ -227,7 +227,6 @@ footer{padding:34px 0 46px;color:var(--dim);font-size:13.5px;text-align:center}
       <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
       <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
     </ul>
-    <button class="lang" id="langBtn" type="button" aria-label="Switch language">عربي</button>
   </div>
 </header>
 
@@ -513,20 +512,8 @@ footer{padding:34px 0 46px;color:var(--dim);font-size:13.5px;text-align:center}
   document.querySelectorAll('[data-i18n]').forEach(function(el){ EN[el.dataset.i18n]=el.textContent; });
   document.querySelectorAll('[data-i18n-html]').forEach(function(el){ EN[el.dataset.i18nHtml]=el.innerHTML; });
 
-  var btn=document.getElementById('langBtn');
-  function setLang(l){
-    var dict=l==='ar'?AR:EN;
-    document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
-    document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.dataset.i18n; if(dict[k]!=null) el.textContent=dict[k]; });
-    document.querySelectorAll('[data-i18n-html]').forEach(function(el){ var k=el.dataset.i18nHtml; if(dict[k]!=null) el.innerHTML=dict[k]; });
-    btn.textContent=l==='ar'?'English':'عربي';
-    document.title=l==='ar'?'فيصل جواس · هندسة البيانات والذكاء الاصطناعي':'Faisal Jawwas · Data Engineering & AI';
-    try{localStorage.setItem('lang',l)}catch(e){}
-  }
-  btn.addEventListener('click',function(){ setLang(document.documentElement.lang==='ar'?'en':'ar'); });
-  var q=new URLSearchParams(location.search).get('lang'), saved=null;
-  try{saved=localStorage.getItem('lang')}catch(e){}
-  if(q==='ar'||(!q&&saved==='ar')) setLang('ar');
+  // English only (Arabic switched off at Faisal's request; the AR text above is kept but unused)
+  try{localStorage.removeItem('lang')}catch(e){}
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12});
